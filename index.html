@@ -3,21 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Link Checker</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <h1>Link Checker</h1>
-    <p>Paste a link to look for warning signs before you open it.</p>
 
     <form id="form">
-      <label for="link">Link</label>
+      <label for="link">Paste a link to check it</label>
       <input id="link" type="text" autocomplete="off" spellcheck="false" placeholder="https://example.com/page" required>
-
-      <label for="key">Claude API key (optional)</label>
-      <input id="key" type="password" autocomplete="off" placeholder="Leave empty for basic checks only">
 
       <button id="button" type="submit">Check link</button>
     </form>
@@ -29,8 +25,7 @@
       <p id="advice"></p>
     </section>
 
-    <p class="note">This tool does not open the link or scan the website, so it cannot prove a link is safe.
-    With a key, the link (with query values hidden) is sent to Anthropic. Your key is not saved.</p>
+    <p class="note">Basic checks on the address only. This cannot prove a link is safe.</p>
   </main>
   <script src="app.js"></script>
 </body>
